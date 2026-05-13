@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-page-title-key="site_title">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجمعية الوطنية التشادية - الموقع الرسمي</title>
+    
+    <!-- استدعاء مكتبة Bootstrap 5 (نسخة RTL للعربية) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- استدعاء خط Tajawal من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- مكتبة AOS للأنيميشن -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- مكتبة Lightbox (baguetteBox) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.css">
+    <!-- ملف التنسيقات المخصص -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط التنقل (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+        <img src="img/assm.jpeg" alt="شعار الجمعية">            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">الأعضاء</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">عن المجلس</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#functions">مهام المجلس</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#committees">اللجان</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">أخبار البرلمان</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">مكتبة الصور</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+                </ul>
+                <div class="dropdown me-2">
+                    <a class="nav-link dropdown-toggle text-white" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-globe"></i> <span id="lang-display"></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); setLanguage('ar')">العربية</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); setLanguage('fr')">Français</a></li>
+                    </ul>
+                </div>
+                <div class="d-flex">
+                    <a href="results-display.html" class="btn btn-outline-primary ms-2" data-translate="navbar.live_results">نتائج التصويت (مباشر)</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="hero-title" data-aos="fade-down" data-translate="hero.title">الجمعية الوطنية التشادية</h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200" data-translate="hero.subtitle">صوت الشعب.. وتشريع للمستقبل</p>
+            <a href="#about" class="btn btn-custom btn-lg" data-aos="fade-up" data-aos-delay="400" data-translate="hero.button">تعرف على المجلس</a>
+        </div>
+    </header>
+
+    <!-- قسم من نحن (About) -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6" data-aos="fade-left">
+                    <h2 class="mb-4 text-primary fw-bold" data-translate="about.title">عن الجمعية الوطنية</h2>
+                    <p class="lead text-muted" data-translate="about.lead">الجمعية الوطنية هي الهيئة التشريعية العليا في تشاد، وتجسد إرادة الشعب وسيادته منذ فجر الاستقلال.</p>
+                    <p data-translate="about.p1">منذ تأسيس أول برلمان عام 1960، مرت المؤسسة التشريعية بمراحل تاريخية متعددة شكلت المشهد السياسي الحالي. من المجالس التأسيسية الأولى، مروراً بالفترات الانتقالية، وصولاً إلى الهيكلة الحالية، ظلت الجمعية منبراً للدفاع عن مصالح المواطنين. اليوم، تواصل الجمعية أداء مهامها الدستورية في التشريع والرقابة، ساعية لترسيخ قيم الديمقراطية ودفع عجلة التنمية في جميع ربوع البلاد.</p>
+                    <ul class="list-unstyled mt-3">
+                        <li><i class="fas fa-gavel text-warning ms-2"></i> <span data-translate="about.item1">سن القوانين والتشريعات.</span></li>
+                        <li><i class="fas fa-eye text-warning ms-2"></i> <span data-translate="about.item2">الرقابة على أعمال الحكومة.</span></li>
+                        <li><i class="fas fa-users text-warning ms-2"></i> <span data-translate="about.item3">تمثيل الدوائر الانتخابية.</span></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-center" data-aos="zoom-in">
+                    <img src="img/home1.jpeg" alt="مبنى البرلمان" class="img-fluid rounded shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مهام المجلس (Functions) -->
+    <section id="functions" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+              
+                <h2 class="fw-bold text-primary" data-translate="functions.title">مهام واختصاصات المجلس</h2>
+                <p class="text-muted" data-translate="functions.subtitle">الأدوار الدستورية التي تقوم بها الجمعية الوطنية</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card feature-card text-center card-lift">
+                        <div class="icon-box"><i class="fas fa-scale-balanced"></i></div>
+                        <h4 class="card-title">الوظيفة التشريعية</h4>
+                        <p class="card-text">دراسة ومناقشة مشاريع القوانين المقترحة والتصويت عليها لتنظيم شؤون الدولة والمجتمع.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card feature-card text-center card-lift">
+                        <div class="icon-box"><i class="fas fa-file-signature"></i></div>
+                        <h4 class="card-title">إقرار الميزانية</h4>
+                        <p class="card-text">مناقشة قانون المالية والميزانية العامة للدولة والمصادقة عليها لضمان التوزيع العادل للموارد.</p>
+                      
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card feature-card text-center card-lift">
+                        <div class="icon-box"><i class="fas fa-users-viewfinder"></i></div>
+                        <h4 class="card-title">الرقابة البرلمانية</h4>
+                        <p class="card-text">مساءلة الحكومة ومراقبة تنفيذ البرامج والمشاريع لضمان الشفافية وحسن الأداء.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اللجان الدائمة (Standing Committees) -->
+    <section id="committees" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold text-primary" data-translate="committees.title">اللجان الدائمة</h2>
+                <p class="text-muted" data-translate="committees.subtitle">تتكون الجمعية الوطنية من عدة لجان دائمة متخصصة في دراسة القضايا المختلفة.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card feature-card text-center card-lift h-100">
+                        <div class="icon-box"><i class="fas fa-landmark"></i></div>
+                        <h5 class="card-title">الشؤون الدستورية</h5>
+                        <p class="card-text small text-muted">تختص بدراسة القوانين والتشريعات والتعديلات الدستورية.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card feature-card text-center card-lift h-100">
+                        <div class="icon-box"><i class="fas fa-money-bill-wave"></i></div>
+                        <h5 class="card-title">المالية والميزانية</h5>
+                        <p class="card-text small text-muted">تراقب الميزانية العامة للدولة وتدرس القوانين المالية.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card feature-card text-center card-lift h-100">
+                        <div class="icon-box"><i class="fas fa-globe-africa"></i></div>
+                        <h5 class="card-title">الشؤون الخارجية</h5>
+                        <p class="card-text small text-muted">تتابع العلاقات الدولية والاتفاقيات والمعاهدات الخارجية.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card feature-card text-center card-lift h-100">
+                        <div class="icon-box"><i class="fas fa-shield-halved"></i></div>
+                        <h5 class="card-title">الدفاع والأمن</h5>
+                        <p class="card-text small text-muted">تختص بالقضايا المتعلقة بالدفاع الوطني والأمن العام.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آخر الأخبار (Latest News) -->
+    <section id="news" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold text-primary" data-translate="news.title">أخبار البرلمان</h2>
+                <p class="text-muted" data-translate="news.subtitle">تابع أحدث الجلسات والقرارات الصادرة عن الجمعية الوطنية.</p>
+            </div>
+            <div class="row g-4">
+                <!-- News items will be dynamically loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مكتبة الصور (Gallery) -->
+    <section id="gallery" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold text-primary" data-translate="gallery.title">مكتبة الصور</h2>
+                <p class="text-muted" data-translate="gallery.subtitle">لقطات من جلسات وأنشطة الجمعية الوطنية.</p>
+            </div>
+            <div class="row g-4" id="photo-gallery">
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                    <a href="https://source.unsplash.com/1200x800/?chad,africa" class="gallery-item">
+                        <img src="https://source.unsplash.com/600x400/?chad,africa" class="img-fluid rounded shadow-sm" alt="مشهد عام من تشاد">
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <a href="https://source.unsplash.com/1200x800/?african,parliament" class="gallery-item">
+                        <img src="https://source.unsplash.com/600x400/?african,parliament" class="img-fluid rounded shadow-sm" alt="جلسة برلمانية أفريقية">
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <a href="https://source.unsplash.com/1200x800/?chad,flag" class="gallery-item">
+                        <img src="https://source.unsplash.com/600x400/?chad,flag" class="img-fluid rounded shadow-sm" alt="علم تشاد">
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <a href="https://source.unsplash.com/1200x800/?african,politician" class="gallery-item">
+                        <img src="https://source.unsplash.com/600x400/?african,politician" class="img-fluid rounded shadow-sm" alt="سياسي أفريقي">
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                    <a href="https://source.unsplash.com/1200x800/?conference,africa" class="gallery-item">
+                        <img src="https://source.unsplash.com/600x400/?conference,africa" class="img-fluid rounded shadow-sm" alt="مؤتمر في أفريقيا">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العلاقات الدولية (Partners) -->
+    <section id="partners" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-in">
+                <h2 class="fw-bold text-primary" data-translate="partners.title">العلاقات البرلمانية</h2>
+                <p class="text-muted" data-translate="partners.subtitle">عضويات وشراكات الجمعية الوطنية إقليمياً ودولياً.</p>
+            </div>
+            <div class="row g-5 justify-content-center align-items-center">
+                <!-- مجلس الشيوخ التشادي (إضافة افتراضية) -->
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block" title="مجلس الشيوخ التشادي">
+                        <img src="https://placehold.co/150x150/00205b/ffffff?text=Senate" alt="مجلس الشيوخ التشادي" class="partner-logo img-fluid rounded-circle shadow-sm mb-3" style="width: 100px; height: 100px;">
+                        <h6 class="fw-bold small">مجلس الشيوخ التشادي</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <a href="https://pap.au.int/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block" title="زيارة موقع البرلمان الأفريقي">
+                        <img src="img/Pan-African_Parliament_Logo.svg.png" alt="البرلمان الأفريقي (PAP)" class="partner-logo img-fluid rounded-circle shadow-sm mb-3" style="width: 100px; height: 100px;">
+                        <h6 class="fw-bold small">البرلمان الأفريقي</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <a href="https://www.ipu.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block" title="زيارة موقع الاتحاد البرلماني الدولي">
+                        <img src="img/ipu_logo-en.png" alt="الاتحاد البرلماني الدولي (IPU)" class="partner-logo img-fluid rounded-circle shadow-sm mb-3" style="width: 100px; height: 100px;">
+                        <h6 class="fw-bold small">الاتحاد البرلماني الدولي</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <a href="https://apf.francophonie.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block" title="زيارة موقع الجمعية البرلمانية للفرنكوفونية">
+                        <img src="img/APF_Logo.png" alt="الجمعية البرلمانية للفرنكوفونية (APF)" class="partner-logo img-fluid rounded-circle shadow-sm mb-3" style="width: 100px; height: 100px;">
+                        <h6 class="fw-bold small">الجمعية البرلمانية للفرنكوفونية</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <a href="https://www.puic.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block" title="زيارة موقع اتحاد مجالس التعاون الإسلامي">
+                        <img src="img/PUIC_Logo.png" alt="اتحاد مجالس الدول الأعضاء في منظمة التعاون الإسلامي (PUIC)" class="partner-logo img-fluid rounded-circle shadow-sm mb-3" style="width: 100px; height: 100px;">
+                        <h6 class="fw-bold small">اتحاد مجالس التعاون الإسلامي</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2 text-center">
+                    <a href="https://www.apu-mail.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block" title="زيارة موقع الاتحاد البرلماني الأفريقي">
+                        <img src="img/APU_Logo.png" alt="الاتحاد البرلماني الأفريقي (APU)" class="partner-logo img-fluid rounded-circle shadow-sm mb-3" style="width: 100px; height: 100px;">
+                        <h6 class="fw-bold small">الاتحاد البرلماني الأفريقي</h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اتصل بنا (Contact) -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold text-primary" data-translate="contact.title">تواصل مع البرلمان</h2>
+                <p class="text-muted" data-translate="contact.subtitle">لتقديم العرائض أو الاستفسارات، يرجى التواصل عبر القنوات الرسمية.</p>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card shadow border-0 h-100">
+                        <div class="card-body p-5">
+                            <h3 class="text-center mb-4 fw-bold">نموذج التواصل</h3>
+                            <form id="contactForm">
+                                <div class="row"> 
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" data-translate="contact.name_label">الاسم الكامل</label>
+                                        <input type="text" class="form-control" id="contactName" placeholder="أدخل اسمك" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" data-translate="contact.email_label">البريد الإلكتروني</label>
+                                        <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="contact.type_label">نوع الرسالة</label>
+                                    <select class="form-select" id="contactType"> 
+                                        <option value="suggestion" data-translate="contact.type_suggestion">اقتراح</option> 
+                                        <option value="complaint" data-translate="contact.type_complaint">شكوى</option> 
+                                        <option value="inquiry" data-translate="contact.type_inquiry">استفسار</option> 
+                                        <option value="other" data-translate="contact.type_other">آخر</option> 
+                                    </select> 
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="contact.subject_label">الموضوع</label>
+                                    <input type="text" class="form-control" id="contactSubject" placeholder="عنوان الرسالة" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" data-translate="contact.message_label">الرسالة</label>
+                                    <textarea class="form-control" id="contactMessage" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5" data-translate="contact.send_button">إرسال</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="fw-bold mb-4">مقر الجمعية الوطنية</h3>
+                    <div class="ratio ratio-4x3 rounded shadow-sm">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248899.7513133311!2d14.98162247333983!3d12.113611000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1110f2455de357e5%3A0x72f48033242a420!2sN'Djamena%2C%20Chad!5e0!3m2!1sar!2s!4v1678886543210!5m2!1sar!2s" title="موقع الجمعية في انجمينا" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3" data-translate="footer.about_title">الجمعية الوطنية التشادية</h5>
+                    <p class="small" data-translate="footer.about_text">المؤسسة التشريعية الممثلة للشعب التشادي، تعمل على ترسيخ الديمقراطية ودولة القانون.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#about">عن المجلس</a></li>
+                        <li><a href="#committees">اللجان</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">معلومات الاتصال</h5>
+                    <ul class="list-unstyled small">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> انجمينا، تشاد</li>
+                        <li><i class="fas fa-phone me-2"></i> +235 00 00 00 00</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@parliament.td</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="#" class="me-2"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="me-2"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center small">
+                &copy; 2024 الجمعية الوطنية التشادية. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- نظام الإشعارات (Toast) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060;">
+        <div id="newsToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-primary text-white">
+                <i class="fas fa-newspaper me-2"></i>
+                <strong class="me-auto">خبر جديد</strong>
+                <small>الآن</small>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="newsToastBody">
+                <!-- سيتم ملء المحتوى برمجياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ملفات جافا سكريبت لـ Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- مكتبة AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- مكتبة Lightbox (baguetteBox) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/baguettebox.js/1.11.1/baguetteBox.min.js" async></script>
+    <!-- ملف بيانات الأخبار -->
+    <script src="js/news-data.js"></script>
+    <script src="js/utils.js"></script>
+    <!-- ملف الترجمة -->
+    <script src="js/i18n.js"></script>
+    <!-- ملف الجافا سكريبت المخصص -->
+    <script src="js/main.js"></script>
+    <script>
+        // Helper function to get nested translation values
+        function getTranslation(key, data) {
+            if (!key || !data) return null;
+            return key.split('.').reduce((obj, i) => (obj ? obj[i] : null), data);
+        }
+
+        function renderNews(translations) {
+            const newsContainer = document.querySelector('#news .row.g-4');
+            let newsList = JSON.parse(localStorage.getItem('newsList'));
+
+            if (!newsList && typeof newsData !== 'undefined') {
+                newsList = newsData;
+                localStorage.setItem('newsList', JSON.stringify(newsList));
+            }
+
+            const readMoreText = translations ? getTranslation('news.read_more', translations) : 'اقرأ المزيد';
+            const noNewsText = translations ? getTranslation('news.no_news', translations) : 'لا توجد أخبار لعرضها حالياً.';
+
+            if (newsList && newsList.length > 0) {
+                const latestNews = newsList.slice(0, 3); 
+                newsContainer.innerHTML = ''; // مسح المحتوى الافتراضي
+
+                latestNews.forEach((newsItem, index) => {
+                    // تحديد ما إذا كان سيتم عرض صورة أو منشور فيسبوك
+                    let mediaHtml = `<img src="${newsItem.image}" class="card-img-top" alt="${newsItem.title}" loading="lazy">`;
+                    
+                    if (newsItem.fbLink) {
+                        // Facebook embed requires the FB SDK to be loaded and parsed
+                        mediaHtml = `<div class="fb-post" data-href="${newsItem.fbLink}" data-show-text="false" data-width="auto"></div>`;
+                }
+
+                const newsCard = `
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="${(index + 1) * 100}">
+                        <div class="card h-100 shadow-sm border-0 news-card card-lift">
+                            <div class="news-media-wrapper" style="min-height: 200px; display: flex; align-items: center; justify-content: center; background: #f0f2f5; overflow: hidden;">
+                                ${mediaHtml}
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">${newsItem.title}</h5>
+                                <p class="card-text text-muted">${newsItem.content.substring(0, 100)}...</p>
+                                <a href="news-detail.html?id=${newsItem.id}" class="btn btn-outline-primary btn-sm stretched-link">${readMoreText}</a>
+                            </div>
+                            <div class="card-footer bg-white border-0 text-muted small">
+                                <i class="far fa-calendar-alt me-1"></i> ${newsItem.date}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                newsContainer.innerHTML += newsCard;
+            });
+
+            if (typeof FB !== 'undefined' && FB.XFBML) {
+                FB.XFBML.parse();
+            }
+        } else {
+            newsContainer.innerHTML = `<div class="col-12 text-center text-muted">${noNewsText}</div>`;
+        }
+    }
+
+    function showNotification(newsItem) {
+        const toastBody = document.getElementById('newsToastBody');
+        if (toastBody) {
+            toastBody.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <img src="${newsItem.image}" alt="" class="rounded me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                    <div>
+                        <div class="fw-bold text-dark">${newsItem.title}</div>
+                        <small><a href="news-detail.html?id=${newsItem.id}" class="text-primary text-decoration-none">اقرأ المزيد</a></small>
+                    </div>
+                </div>
+            `;
+            const toast = new bootstrap.Toast(document.getElementById('newsToast'));
+            toast.show();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        renderNews(window.translations);
+
+        // التحقق من الأخبار الجديدة عند تحميل الصفحة
+        const newsList = JSON.parse(localStorage.getItem('newsList'));
+        if (newsList && newsList.length > 0) {
+            const latestId = newsList[0].id;
+            const lastSeenId = localStorage.getItem('lastSeenNewsId');
+            if (lastSeenId && latestId > parseInt(lastSeenId)) {
+                showNotification(newsList[0]);
+            }
+            localStorage.setItem('lastSeenNewsId', latestId);
+        }
+
+        document.addEventListener('languageChanged', (e) => {
+            renderNews(e.detail.translations);
+        });
+
+        // الاستماع للتغييرات في localStorage (التحديث المباشر من تبويبات أخرى)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'newsList') {
+                const updatedNews = JSON.parse(e.newValue);
+                if (updatedNews && updatedNews.length > 0) {
+                    showNotification(updatedNews[0]);
+                    renderNews(window.translations);
+                    localStorage.setItem('lastSeenNewsId', updatedNews[0].id);
+                }
+            }
+        });
+
+        if (typeof baguetteBox !== 'undefined') {
+            baguetteBox.run('#photo-gallery');
+        }
+    });
+            document.addEventListener('languageChanged', (e) => {
+                renderNews(e.detail.translations);
+            });
+
+            // Lightbox activation
+            if (typeof baguetteBox !== 'undefined') {
+                baguetteBox.run('#photo-gallery');
+            }
+        });
+    </script>
+</body>
+</html>

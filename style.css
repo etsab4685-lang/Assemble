@@ -1,0 +1,319 @@
+/* تنسيقات مخصصة */
+:root {
+    --chad-blue: #00205b;
+    --chad-yellow: #ffcd00;
+    --chad-red: #c8102e;
+    --chad-red-darker: #a00d25;
+    --bs-primary-rgb: 0, 32, 91; /* For Bootstrap components */
+    --chad-yellow-rgb: 255, 205, 0;
+
+    --body-bg: #f8f9fa;
+    --footer-link-color: #ddd;
+    
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 30px;
+    --spacing-xl: 50px;
+
+    --border-radius-md: 15px;
+    --border-radius-pill: 50px;
+
+    --shadow-sm: 0 5px 15px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 25px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.08);
+
+    --transition-speed: 0.3s;
+    --transform-lift: translateY(-5px);
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--body-bg);
+}
+
+/* تنسيق شريط التنقل */
+.navbar {
+    transition: all var(--transition-speed) ease-in-out;
+}
+.navbar-brand {
+    font-weight: 700;
+}
+.navbar-brand img {
+    height: 50px; /* تحديد ارتفاع الشعار ليتناسب مع الشريط */
+    width: auto;
+}
+.navbar-light .navbar-brand {
+    color: var(--chad-blue) !important;
+}
+.navbar-dark .navbar-brand {
+    color: #fff !important;
+}
+
+/* تنسيق زر التبرع في الوضع الشفاف */
+.navbar-dark .btn-outline-primary {
+    color: var(--chad-yellow);
+    border-color: var(--chad-yellow);
+}
+.navbar-dark .btn-outline-primary:hover {
+    background-color: var(--chad-yellow);
+    color: var(--chad-blue);
+}
+
+/* قسم الهيرو (الواجهة الرئيسية) */
+.hero-section {
+    background: linear-gradient(rgba(var(--bs-primary-rgb), 0.8), rgba(var(--bs-primary-rgb), 0.8)), url('https://source.unsplash.com/1600x900/?government,building,architecture');
+    background-size: cover;
+    background-position: center;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--chad-yellow); /* الأصفر (مستوحى من علم تشاد) */
+}
+
+.btn-custom {
+    background-color: var(--chad-red); /* الأحمر (مستوحى من علم تشاد) */
+    color: white;
+    padding: 12px var(--spacing-lg);
+    border-radius: var(--border-radius-pill);
+    font-weight: bold;
+    transition: all var(--transition-speed);
+    border: none;
+}
+
+.btn-custom:hover {
+    background-color: var(--chad-red-darker);
+    transform: var(--transform-lift);
+    color: white;
+}
+
+/* تأثير رفع البطاقة عند المرور */
+.card-lift {
+    transition: transform 0.3s ease-in-out;
+}
+.card-lift:hover {
+    transform: var(--transform-lift);
+}
+
+/* قسم الخدمات/الأهداف */
+.feature-card {
+    border: none;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    padding: var(--spacing-md);
+}
+
+.icon-box {
+    font-size: 3rem;
+    color: var(--chad-blue);
+    margin-bottom: var(--spacing-md);
+}
+
+/* قسم الأخبار */
+.news-card {
+    overflow: hidden;
+}
+.news-card img {
+    transition: transform var(--transition-speed);
+    height: 200px;
+    object-fit: cover;
+}
+.news-card:hover img {
+    transform: scale(1.05);
+}
+
+/* قسم مكتبة الصور */
+.gallery-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 0.375rem; /* Bootstrap's default rounded */
+}
+
+.gallery-item img {
+    transition: transform var(--transition-speed) ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* تخصيص مظهر Lightbox */
+#baguetteBox-overlay {
+    background-color: rgba(var(--bs-primary-rgb), 0.9) !important;
+}
+
+/* قسم الشركاء */
+.partner-logo {
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.partner-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* تذييل الصفحة */
+footer {
+    background-color: var(--chad-blue);
+    color: white;
+    padding: var(--spacing-xl) 0 var(--spacing-md);
+}
+
+footer a {
+    color: var(--footer-link-color);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--chad-yellow);
+}
+
+/* --- تنسيقات صفحة الأعضاء --- */
+
+.page-header {
+    background: linear-gradient(rgba(var(--bs-primary-rgb), 0.9), rgba(var(--bs-primary-rgb), 0.9)), url('https://source.unsplash.com/1600x900/?meeting,hall');
+    background-size: cover;
+    background-position: center;
+    padding: 130px 0 60px; /* مسافة علوية إضافية بسبب القائمة الثابتة */
+    color: white;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.member-card {
+    border: none;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-speed) ease;
+    background: white;
+}
+
+.member-card:hover {
+    transform: var(--transform-lift);
+    box-shadow: var(--shadow-md);
+}
+
+.member-img-container {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--spacing-md);
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--chad-red); /* إطار أحمر */
+    background-color: #e9ecef; /* لون خلفية نائب أثناء التحميل */
+}
+
+.member-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.social-links a {
+    color: var(--chad-blue);
+    margin: 0 var(--spacing-sm);
+    font-size: 1.1rem;
+    transition: color var(--transition-speed);
+}
+
+.social-links a:hover {
+    color: var(--chad-red);
+}
+
+/* إعادة تعريف ألوان Bootstrap الأساسية */
+.text-primary {
+    color: var(--chad-blue) !important;
+}
+
+.text-warning {
+    color: var(--chad-yellow) !important;
+}
+
+/* --- تنسيقات مضافة من صفحات أخرى (للتوحيد) --- */
+
+/* من member-detail.html */
+.member-detail-header {
+    background: linear-gradient(rgba(var(--bs-primary-rgb), 0.9), rgba(var(--bs-primary-rgb), 0.9)), url('https://source.unsplash.com/1600x900/?parliament,interior');
+    background-size: cover;
+    background-position: center;
+    padding: 130px 0 60px;
+    color: white;
+    text-align: center;
+    margin-bottom: 0;
+}
+.member-detail-img-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto var(--spacing-md);
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--chad-yellow); /* إطار ذهبي */
+    box-shadow: 0 0 0 5px rgba(var(--chad-yellow-rgb), 0.3);
+}
+.member-detail-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.member-info-card {
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+}
+.member-social-links a {
+    font-size: 1.5rem;
+    margin: 0 var(--spacing-sm);
+    color: var(--chad-blue);
+    transition: color var(--transition-speed);
+}
+.member-social-links a:hover {
+    color: var(--chad-red);
+}
+
+/* من login.html */
+.login-page-body {
+    background-color: var(--body-bg);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-card {
+    max-width: 400px;
+    width: 100%;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    border: none;
+    overflow: hidden;
+}
+.login-header {
+    background-color: var(--chad-blue);
+    color: white;
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+.btn-login {
+    background-color: var(--chad-blue);
+    color: white;
+}
+.btn-login:hover {
+    background-color: var(--chad-red);
+    color: white;
+}

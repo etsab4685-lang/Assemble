@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page-body">
+    <!-- شاشة تحميل النماذج -->
+    <div id="face-loading-overlay" class="d-none" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;">
+        <div class="spinner-border text-primary mb-3" role="status"></div>
+        <p>جاري تحميل نظام التعرف على الوجه...</p>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div id="login-container">
+                    <!-- قسم تسجيل الدخول بالوجه -->
+                    <div class="card login-card" id="faceAuthCard">
+                        <div class="login-header">
+                            <h3 class="fw-bold mb-0">تسجيل الدخول بالوجه</h3>
+                            <p class="small mb-0 opacity-75">يرجى النظر للكاميرا للمصادقة</p>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="video-container mb-3" style="position: relative; width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #000;">
+                                <video id="video" width="100%" height="auto" autoplay muted style="transform: scaleX(-1);"></video>
+                                <canvas id="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
+                            </div>
+                            <p id="face-status-msg" class="text-muted small">جاري تهيئة الكاميرا...</p>
+                            <button type="button" id="switchToManual" class="btn btn-outline-secondary w-100 mt-2">الدخول بواسطة كلمة المرور</button>
+                            <button type="button" id="pythonAuthBtn" class="btn btn-primary w-100 mt-2">تحقق بواسطة Python (تشفير متقدم)</button>
+                        </div>
+                    </div>
+
+                    <div class="card login-card d-none" id="loginCard">
+                        <div class="login-header">
+                            <h3 class="fw-bold mb-0">تسجيل الدخول</h3>
+                            <p class="small mb-0 opacity-75">لوحة تحكم الجمعية الوطنية</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المستخدم</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="username" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">كلمة المرور</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="password" required>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-login btn-lg">دخول</button>
+                                </div>
+                                <div id="errorMessage" class="alert alert-danger mt-3 d-none text-center small">
+                                    بيانات الدخول غير صحيحة
+                                </div>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a href="#" id="switchToRegister" class="text-muted small text-decoration-none">ليس لديك حساب؟ تسجيل جديد</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card login-card d-none" id="registerCard">
+                        <div class="login-header">
+                            <h3 class="fw-bold mb-0">إنشاء حساب جديد</h3>
+                            <p class="small mb-0 opacity-75">لوحة تحكم الجمعية الوطنية</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المستخدم</label>
+                                    <input type="text" class="form-control" id="registerUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">كلمة المرور</label>
+                                    <input type="password" class="form-control" id="registerPassword" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">تأكيد كلمة المرور</label>
+                                    <input type="password" class="form-control" id="registerConfirmPassword" required>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-login btn-lg">تسجيل</button>
+                                </div>
+                                <div id="registerErrorMessage" class="alert alert-danger mt-3 d-none text-center small"></div>
+                                <div id="registerSuccessMessage" class="alert alert-success mt-3 d-none text-center small"></div>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a href="#" id="switchToLogin" class="text-muted small text-decoration-none">لديك حساب بالفعل؟ تسجيل الدخول</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="index.html" class="text-muted small text-decoration-none"><i class="fas fa-arrow-right me-1"></i> العودة للصفحة الرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبات التعرف على الوجه -->
+    <!-- تضمين مكتبة فيسبوك لعرض التحديثات الحية من صفحة الجمعية -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/ar_AR/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/members-data.js"></script>
+    <script src="js/admin.js"></script>
+    
+    <script>
+        // كود الربط مع خادم Python
+        document.getElementById('pythonAuthBtn').addEventListener('click', async () => {
+            const video = document.getElementById('video');
+            const statusMsg = document.getElementById('face-status-msg');
+            
+            // التقاط صورة من الكاميرا
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const imageData = canvas.toDataURL('image/jpeg');
+
+            statusMsg.innerText = "جاري التحقق عبر خادم Python المشفر...";
+
+            try {
+                const response = await fetch('http://localhost:5000/verify_face', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: 'admin', // يمكنك تغييره ليأخذ اسم المستخدم من الحقل
+                        image: imageData
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    const names = result.users.map(u => u.name).join(' و ');
+                    statusMsg.innerText = `تم التحقق من: ${names}. جاري الدخول...`;
+                    statusMsg.className = "text-success fw-bold";
+                    setTimeout(() => {
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        window.location.href = 'admin.html';
+                    }, 1000);
+                } else if (result.status === 'pending') {
+                    statusMsg.innerText = "صورة غير معروفة. تم إرسال طلبك للمسؤول. يرجى الانتظار أمام الكاميرا...";
+                    statusMsg.className = "text-warning fw-bold";
+                    
+                    // بدء الفحص الدوري للدخول التلقائي بمجرد موافقة المسؤول
+                    const pollInterval = setInterval(async () => {
+                        const pollRes = await fetch('http://localhost:5000/verify_face', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username: 'dummy', image: imageData })
+                        });
+                        const pollData = await pollRes.json();
+                        if (pollData.status === 'success') {
+                            clearInterval(pollInterval);
+                            window.location.href = 'admin.html';
+                        }
+                    }, 3000);
+                } else {
+                    statusMsg.innerText = "فشل التحقق: " + result.message;
+                    statusMsg.className = "text-danger";
+                }
+            } catch (error) {
+                statusMsg.innerText = "خطأ: تأكد من تشغيل خادم Python (flask)";
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>
